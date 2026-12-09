@@ -32,18 +32,52 @@
   header {
     background: linear-gradient(120deg, var(--dark), var(--red));
     color: #fff;
-    padding: 20px 24px;
+    padding: 18px 24px;
     box-shadow: 0 3px 12px #5b111133;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
 
-  header h1 {
+  .header-brand h1 {
     margin: 0 0 4px;
     font-size: 24px;
   }
 
-  header p {
+  .header-brand p {
     margin: 0;
     color: #ffe6e6;
+  }
+
+  /* Relógio e Data em tempo real no topo */
+  .header-clock-box {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    padding: 9px 15px;
+    text-align: right;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(72, 8, 8, 0.22);
+    min-width: 195px;
+  }
+
+  .header-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffe8e8;
+    text-transform: capitalize;
+    margin-bottom: 2px;
+  }
+
+  .header-time {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
   }
 
   main {
@@ -73,7 +107,7 @@
 
   .course-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
     gap: 12px;
   }
 
@@ -85,7 +119,7 @@
     padding: 15px;
     text-align: left;
     color: var(--ink);
-    min-height: 108px;
+    min-height: 126px;
     cursor: pointer;
     transition: 0.15s;
     display: flex;
@@ -146,6 +180,35 @@
     border-radius: 5px;
     padding: 2px 6px;
     font-size: 11px;
+    font-weight: 600;
+  }
+
+  .meta-pill.block-pill {
+    background: #ffe5e5;
+    color: #8f1717;
+    border-color: #e4b4b4;
+    font-weight: 700;
+  }
+
+  /* Destaque do Professor / Docente no Card Principal */
+  .course-instructor-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 5px 0 6px;
+    padding: 5px 8px;
+    background: #fff4f4;
+    border: 1px solid #edd0d0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5e1818;
+  }
+
+  .course-instructor-line.unassigned {
+    background: #faf6f6;
+    border-color: #eadcdc;
+    color: #8f7676;
     font-weight: 600;
   }
 
@@ -581,12 +644,6 @@
   .search-input-wrap {
     position: relative;
     flex: 1;
-    min-width: 240px;
-  }
-
-  .search-input-wrap {
-    position: relative;
-    flex: 1;
     min-width: 250px;
   }
 
@@ -778,7 +835,7 @@
     background: #fff;
     border: 1px solid #e3b4b4;
     border-radius: 13px;
-    width: min(490px, 100%);
+    width: min(510px, 100%);
     max-height: calc(100vh - 32px);
     display: flex;
     flex-direction: column;
@@ -981,14 +1038,24 @@
     header {
       padding: 16px;
     }
+    .header-clock-box {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-date {
+      margin-bottom: 0;
+    }
     main {
       padding: 12px;
     }
     .panel {
       padding: 13px;
     }
-    .summary {
-      .table-shell {
+    .table-shell {
       max-height: calc(100vh - 330px);
     }
     .form-row-2 {
@@ -1030,23 +1097,29 @@
 </head>
 <body>
 <header>
-  <h1>Controle de Presenças SENAI</h1>
-  <p>Registro de frequência por turma, aluno e dia</p>
+  <div class="header-brand">
+    <h1>Controle de Presenças SENAI</h1>
+    <p>Registro de frequência por turma, aluno e dia</p>
+  </div>
+  <div class="header-clock-box" aria-live="polite" title="Data e horário atual">
+    <div class="header-date" id="liveDate">--/--/----</div>
+    <div class="header-time" id="liveTime">--:--:--</div>
+  </div>
 </header>
 
 <main>
   <!-- Tela Inicial: Seleção de Turmas -->
   <section id="home" class="panel">
     <h2>Selecione a turma</h2>
-    <p class="sub">Escolha um curso, pesquise pelo nome do curso ou de um aluno, ou cadastre uma nova turma.</p>
+    <p class="sub">Escolha um curso, pesquise pelo curso, docente, bloco ou aluno, ou cadastre uma nova turma.</p>
 
     <div class="search-box">
       <div class="search-input-wrap">
         <input
           id="homeSearch"
           type="search"
-          placeholder="Pesquisar por nome do curso ou nome do aluno..."
-          aria-label="Pesquisar por nome do curso ou nome do aluno"
+          placeholder="Pesquisar por curso, docente, bloco, sala ou aluno..."
+          aria-label="Pesquisar por curso, docente, bloco, sala ou aluno"
           autocomplete="off"
         >
         <button type="button" id="clearHomeSearch" class="search-clear hidden" title="Limpar busca">Limpar</button>
@@ -1123,6 +1196,52 @@
 
       <div class="form-row-2">
         <div>
+          <label class="field-label" for="newCourseBlock">Bloco</label>
+          <select id="newCourseBlock">
+            <option value="">-- Selecione o Bloco --</option>
+            <option value="Bloco A">Bloco A</option>
+            <option value="Bloco B">Bloco B</option>
+            <option value="Bloco C">Bloco C</option>
+            <option value="Bloco D">Bloco D</option>
+            <option value="Bloco E">Bloco E</option>
+            <option value="Oficinas / Laboratórios">Oficinas / Laboratórios</option>
+            <option value="Anexo">Anexo</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="newCourseRoom">Sala / Laboratório</label>
+          <select id="newCourseRoom">
+            <option value="">-- Selecione a Sala --</option>
+            <option value="Sala 01">Sala 01</option>
+            <option value="Sala 02">Sala 02</option>
+            <option value="Sala 03">Sala 03</option>
+            <option value="Sala 04">Sala 04</option>
+            <option value="Sala 05">Sala 05</option>
+            <option value="Sala 06">Sala 06</option>
+            <option value="Sala 07">Sala 07</option>
+            <option value="Sala 08">Sala 08</option>
+            <option value="Sala 09">Sala 09</option>
+            <option value="Sala 10">Sala 10</option>
+            <option value="Sala 11">Sala 11</option>
+            <option value="Sala 12">Sala 12</option>
+            <option value="Sala 13">Sala 13</option>
+            <option value="Sala 14">Sala 14</option>
+            <option value="Sala 15">Sala 15</option>
+            <option value="Lab. Informática 01">Lab. Informática 01</option>
+            <option value="Lab. Informática 02">Lab. Informática 02</option>
+            <option value="Lab. Automação / Mecatrônica">Lab. Automação / Mecatrônica</option>
+            <option value="Lab. Elétrica / Comandos">Lab. Elétrica / Comandos</option>
+            <option value="Lab. Química">Lab. Química</option>
+            <option value="Lab. Joalheria">Lab. Joalheria</option>
+            <option value="Oficina Mecânica / CNC">Oficina Mecânica / CNC</option>
+            <option value="Oficina Soldagem">Oficina Soldagem</option>
+            <option value="Auditório">Auditório</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
           <label class="field-label" for="newCourseShift">Turno / Período</label>
           <select id="newCourseShift">
             <option value="Manhã">Manhã</option>
@@ -1133,14 +1252,9 @@
           </select>
         </div>
         <div>
-          <label class="field-label" for="newCourseRoom">Sala / Laboratório</label>
-          <input id="newCourseRoom" type="text" maxlength="50" placeholder="Ex.: Lab. 04 / Bloco A">
+          <label class="field-label" for="newCourseInstructor">Docente responsável</label>
+          <input id="newCourseInstructor" type="text" maxlength="70" placeholder="Ex.: Prof. Carlos Silva">
         </div>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="newCourseInstructor">Docente responsável</label>
-        <input id="newCourseInstructor" type="text" maxlength="70" placeholder="Ex.: Prof. Carlos Silva">
       </div>
 
       <div class="form-group">
@@ -1170,6 +1284,52 @@
 
       <div class="form-row-2">
         <div>
+          <label class="field-label" for="editCourseBlock">Bloco</label>
+          <select id="editCourseBlock">
+            <option value="">-- Selecione o Bloco --</option>
+            <option value="Bloco A">Bloco A</option>
+            <option value="Bloco B">Bloco B</option>
+            <option value="Bloco C">Bloco C</option>
+            <option value="Bloco D">Bloco D</option>
+            <option value="Bloco E">Bloco E</option>
+            <option value="Oficinas / Laboratórios">Oficinas / Laboratórios</option>
+            <option value="Anexo">Anexo</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="editCourseRoom">Sala / Laboratório</label>
+          <select id="editCourseRoom">
+            <option value="">-- Selecione a Sala --</option>
+            <option value="Sala 01">Sala 01</option>
+            <option value="Sala 02">Sala 02</option>
+            <option value="Sala 03">Sala 03</option>
+            <option value="Sala 04">Sala 04</option>
+            <option value="Sala 05">Sala 05</option>
+            <option value="Sala 06">Sala 06</option>
+            <option value="Sala 07">Sala 07</option>
+            <option value="Sala 08">Sala 08</option>
+            <option value="Sala 09">Sala 09</option>
+            <option value="Sala 10">Sala 10</option>
+            <option value="Sala 11">Sala 11</option>
+            <option value="Sala 12">Sala 12</option>
+            <option value="Sala 13">Sala 13</option>
+            <option value="Sala 14">Sala 14</option>
+            <option value="Sala 15">Sala 15</option>
+            <option value="Lab. Informática 01">Lab. Informática 01</option>
+            <option value="Lab. Informática 02">Lab. Informática 02</option>
+            <option value="Lab. Automação / Mecatrônica">Lab. Automação / Mecatrônica</option>
+            <option value="Lab. Elétrica / Comandos">Lab. Elétrica / Comandos</option>
+            <option value="Lab. Química">Lab. Química</option>
+            <option value="Lab. Joalheria">Lab. Joalheria</option>
+            <option value="Oficina Mecânica / CNC">Oficina Mecânica / CNC</option>
+            <option value="Oficina Soldagem">Oficina Soldagem</option>
+            <option value="Auditório">Auditório</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div>
           <label class="field-label" for="editCourseShift">Turno / Período</label>
           <select id="editCourseShift">
             <option value="Manhã">Manhã</option>
@@ -1180,14 +1340,9 @@
           </select>
         </div>
         <div>
-          <label class="field-label" for="editCourseRoom">Sala / Laboratório</label>
-          <input id="editCourseRoom" type="text" maxlength="50" placeholder="Ex.: Sala 12 / Oficina">
+          <label class="field-label" for="editCourseInstructor">Docente responsável</label>
+          <input id="editCourseInstructor" type="text" maxlength="70" placeholder="Ex.: Prof.ª Ana Paula">
         </div>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="editCourseInstructor">Docente responsável</label>
-        <input id="editCourseInstructor" type="text" maxlength="70" placeholder="Ex.: Prof.ª Ana Paula">
       </div>
 
       <div class="form-group">
@@ -1377,11 +1532,9 @@
         <label class="printer-option">
           <div class="printer-option-left">
             <input type="radio" name="printerChoice" value="Sala dos Professores — Brother MFC-L5902">
-            <div class="printer-option-left" style="gap:0;">
-              <div class="printer-info">
-                <strong>Sala dos Professores</strong>
-                <small>Brother MFC-L5902 · 1º Andar</small>
-              </div>
+            <div class="printer-info">
+              <strong>Sala dos Professores</strong>
+              <small>Brother MFC-L5902 · 1º Andar</small>
             </div>
           </div>
           <span class="printer-badge">Pronta</span>
@@ -1427,6 +1580,40 @@
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
+  // =========================================================
+  // RELÓGIO E DATA EM TEMPO REAL NO TOPO (HH:MM:SS)
+  // =========================================================
+  function updateLiveClock() {
+    const now = new Date();
+    const daysPt = [
+      'Domingo',
+      'Segunda-feira',
+      'Terça-feira',
+      'Quarta-feira',
+      'Quinta-feira',
+      'Sexta-feira',
+      'Sábado'
+    ];
+    const dayName = daysPt[now.getDay()];
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+
+    const hh = String(now.getHours()).padStart(2, '0');
+    const min = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+
+    const dateEl = document.getElementById('liveDate');
+    const timeEl = document.getElementById('liveTime');
+    if (dateEl) dateEl.textContent = `${dayName}, ${dd}/${mm}/${yyyy}`;
+    if (timeEl) timeEl.textContent = `${hh}:${min}:${ss}`;
+  }
+  updateLiveClock();
+  setInterval(updateLiveClock, 1000);
+
+  // =========================================================
+  // DADOS PADRÃO DOS CURSOS, BLOCOS, SALAS E DOCENTES
+  // =========================================================
   const defaultRawCourses = [
     "Confeccionador de Joias",
     "Modelista de Joias 3D – Rhinoceros",
@@ -1451,6 +1638,31 @@
     "Química",
     "Soldagem"
   ];
+
+  const defaultCoursePresets = {
+    "Administração": { shift: "Manhã", block: "Bloco A", room: "Sala 02", instructor: "Prof.ª Mariana Costa" },
+    "Ajustador Mecânico": { shift: "Tarde", block: "Oficinas / Laboratórios", room: "Oficina Mecânica / CNC", instructor: "Prof. Roberto Almeida" },
+    "Comandos Elétricos": { shift: "Noite", block: "Bloco C", room: "Lab. Elétrica / Comandos", instructor: "Prof. Carlos Eduardo Silva" },
+    "Confeccionador de Joias": { shift: "Manhã", block: "Bloco D", room: "Lab. Joalheria", instructor: "Prof.ª Helena Vasconcelos" },
+    "Desenvolvimento de Sistemas": { shift: "Tarde", block: "Bloco B", room: "Lab. Informática 01", instructor: "Prof. Lucas Fernandes" },
+    "Design de Moda": { shift: "Manhã", block: "Bloco D", room: "Sala 08", instructor: "Prof.ª Beatriz Nogueira" },
+    "Eletroeletrônica": { shift: "Noite", block: "Bloco C", room: "Lab. Elétrica / Comandos", instructor: "Prof. André Luiz Santos" },
+    "Fabricação Mecânica": { shift: "Tarde", block: "Oficinas / Laboratórios", room: "Oficina Mecânica / CNC", instructor: "Prof. Marcos Vinícius Pereira" },
+    "LIBRAS": { shift: "Noite", block: "Bloco A", room: "Sala 05", instructor: "Prof.ª Juliana Mendes" },
+    "Logística": { shift: "Noite", block: "Bloco A", room: "Sala 04", instructor: "Prof. Ricardo Oliveira" },
+    "Marketing Digital com Inteligência Artificial": { shift: "Tarde", block: "Bloco B", room: "Lab. Informática 02", instructor: "Prof.ª Camila Ribeiro" },
+    "Mecatrônica": { shift: "Integral", block: "Bloco C", room: "Lab. Automação / Mecatrônica", instructor: "Prof. Tiago Barros" },
+    "Modelista de Joias 3D – Rhinoceros": { shift: "Tarde", block: "Bloco D", room: "Lab. Joalheria", instructor: "Prof.ª Helena Vasconcelos" },
+    "Operação de Empilhadeira": { shift: "Sábado", block: "Anexo", room: "Sala 12", instructor: "Prof. Fábio Nascimento" },
+    "Operador de Processos Galvânicos de Semijoias": { shift: "Noite", block: "Bloco D", room: "Lab. Química", instructor: "Prof.ª Patrícia Gomes" },
+    "Programação e Impressão 3D em Filamento": { shift: "Tarde", block: "Bloco B", room: "Lab. Automação / Mecatrônica", instructor: "Prof. Diego Martins" },
+    "Programação em Inteligência Artificial Generativa": { shift: "Noite", block: "Bloco B", room: "Lab. Informática 01", instructor: "Prof. Lucas Fernandes" },
+    "Programação, Preparação e Operação de Centro de Usinagem CNC": { shift: "Noite", block: "Oficinas / Laboratórios", room: "Oficina Mecânica / CNC", instructor: "Prof. Roberto Almeida" },
+    "Programação, Preparação e Operação de Torno CNC": { shift: "Manhã", block: "Oficinas / Laboratórios", room: "Oficina Mecânica / CNC", instructor: "Prof. Marcos Vinícius Pereira" },
+    "Química": { shift: "Tarde", block: "Bloco D", room: "Lab. Química", instructor: "Prof.ª Patrícia Gomes" },
+    "Soldagem": { shift: "Noite", block: "Oficinas / Laboratórios", room: "Oficina Soldagem", instructor: "Prof. Sérgio Rocha" },
+    "Técnicas para Elevação de Alvenaria sem Função Estrutural": { shift: "Sábado", block: "Anexo", room: "Sala 14", instructor: "Prof. Antônio Carvalho" }
+  };
 
   const COURSES_LIST_KEY = 'senai-courses-list-v1';
   const COURSE_META_KEY = 'senai-courses-meta-v1';
@@ -1492,6 +1704,18 @@
     });
   }
 
+  // Garante que qualquer valor salvo anteriormente em select de Sala/Bloco esteja disponível como option
+  function ensureSelectOption(selectEl, value) {
+    if (!selectEl || !value) return;
+    const exists = Array.from(selectEl.options).some(opt => opt.value === value);
+    if (!exists) {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = value;
+      selectEl.appendChild(opt);
+    }
+  }
+
   // Carrega ou inicializa a lista de cursos e seus metadados
   let courses = [];
   let courseMeta = {};
@@ -1519,14 +1743,34 @@
     }
 
     const defaultShifts = ["Manhã", "Tarde", "Noite"];
+    const defaultBlocks = ["Bloco A", "Bloco B", "Bloco C", "Bloco D"];
     courses.forEach((course, idx) => {
+      const preset = defaultCoursePresets[course];
       if (!courseMeta[course]) {
-        courseMeta[course] = {
-          shift: defaultShifts[idx % defaultShifts.length],
-          room: `Sala ${String((idx % 12) + 1).padStart(2, '0')}`,
-          instructor: "",
-          description: ""
-        };
+        courseMeta[course] = preset
+          ? { ...preset, description: "" }
+          : {
+              shift: defaultShifts[idx % defaultShifts.length],
+              block: defaultBlocks[idx % defaultBlocks.length],
+              room: `Sala ${String((idx % 12) + 1).padStart(2, '0')}`,
+              instructor: "",
+              description: ""
+            };
+      } else {
+        // Compatibilidade com registros antigos no localStorage sem 'block' ou sem 'instructor'
+        if (typeof courseMeta[course].block === 'undefined') {
+          const rawRoom = String(courseMeta[course].room || '');
+          const blockMatch = rawRoom.match(/(Bloco\s+[A-E]|Oficinas\s*\/\s*Laboratórios|Anexo)/i);
+          if (blockMatch) {
+            courseMeta[course].block = blockMatch[1];
+            courseMeta[course].room = rawRoom.replace(blockMatch[1], '').replace(/^[\s\-–\/]+|[\s\-–\/]+$/g, '').trim();
+          } else {
+            courseMeta[course].block = preset ? preset.block : defaultBlocks[idx % defaultBlocks.length];
+          }
+        }
+        if (!courseMeta[course].instructor && preset && preset.instructor) {
+          courseMeta[course].instructor = preset.instructor;
+        }
       }
     });
   }
@@ -1543,7 +1787,7 @@
 
   // Inicializa os elencos padrão: Administração recebe os 27 alunos originais, e os demais recebem listas padrão caso não existam no localStorage
   function initDefaultRosters() {
-    courses.forEach((course, index) => {
+    courses.forEach((course) => {
       if (course === "Administração") {
         rosters[course] = sortAlphabetically(originalRoster, 'asc');
       } else if (defaultRawCourses.includes(course)) {
@@ -1585,7 +1829,7 @@
   let currentCourse = courses[0];
   let sortDirection = 'asc'; // 'asc' (A→Z) ou 'desc' (Z→A)
   let state = {};
-  let observations = {}; // Mapa "Aluno::Dia" -> { author, text, updatedAt }
+  let observations = {}; // Mapa "Aluno::Dia" -> { entry, exit, updatedAt }
   let activeObsTarget = null; // { studentName, day }
   let editingCourseOriginalName = null;
   let toastTimer = null;
@@ -1738,7 +1982,8 @@
     const subWrap = document.getElementById('courseSubtitleMeta');
     const pills = [];
     if (meta.shift) pills.push(`Turno: ${escapeHtml(meta.shift)}`);
-    if (meta.room) pills.push(`Local: ${escapeHtml(meta.room)}`);
+    if (meta.block) pills.push(`Bloco: ${escapeHtml(meta.block)}`);
+    if (meta.room) pills.push(`Sala: ${escapeHtml(meta.room)}`);
     if (meta.instructor) pills.push(`Docente: ${escapeHtml(meta.instructor)}`);
     if (meta.description) pills.push(escapeHtml(meta.description));
 
@@ -1751,7 +1996,7 @@
     }
   }
 
-  // Renderiza e filtra os cards da tela inicial (ordem alfabética + busca por curso ou aluno)
+  // Renderiza e filtra os cards da tela inicial (ordem alfabética + busca por curso, bloco, sala, docente ou aluno)
   function renderCourseCards() {
     const query = normalizeText(homeSearchInput.value);
     clearHomeSearchBtn.classList.toggle('hidden', !homeSearchInput.value.trim());
@@ -1766,6 +2011,7 @@
       const courseMatches = !query ||
         normalizeText(c).includes(query) ||
         normalizeText(meta.shift || '').includes(query) ||
+        normalizeText(meta.block || '').includes(query) ||
         normalizeText(meta.room || '').includes(query) ||
         normalizeText(meta.instructor || '').includes(query);
       const matchingStudents = query
@@ -1785,7 +2031,13 @@
       const count = courseStudents.length;
       const metaTags = [];
       if (meta.shift) metaTags.push(`<span class="meta-pill">${escapeHtml(meta.shift)}</span>`);
+      if (meta.block) metaTags.push(`<span class="meta-pill block-pill">${escapeHtml(meta.block)}</span>`);
       if (meta.room) metaTags.push(`<span class="meta-pill">${escapeHtml(meta.room)}</span>`);
+
+      const instructorName = (meta.instructor || '').trim();
+      const instructorHtml = instructorName
+        ? `<div class="course-instructor-line" title="Docente responsável pela sala">👨‍🏫 <span>${escapeHtml(instructorName)}</span></div>`
+        : `<div class="course-instructor-line unassigned">👨‍🏫 <span>Docente: Não atribuído</span></div>`;
 
       let html = `
         <div>
@@ -1794,6 +2046,7 @@
             <button type="button" class="edit-course-btn" data-edit-course="${escapeHtml(c)}" title="Editar informações do curso">✎ Editar</button>
           </div>
           ${metaTags.length ? `<div class="course-meta-tags">${metaTags.join('')}</div>` : ''}
+          ${instructorHtml}
         </div>
         <div>
           <small>${count} aluno${count === 1 ? '' : 's'} cadastrado${count === 1 ? '' : 's'}</small>
@@ -1842,7 +2095,7 @@
     if (matchedCoursesCount === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-search';
-      empty.innerHTML = `<strong>Nenhum curso ou aluno encontrado para "${escapeHtml(homeSearchInput.value.trim())}".</strong><br><small>Tente pesquisar por outro nome ou limpe o campo de busca.</small>`;
+      empty.innerHTML = `<strong>Nenhum curso, docente, bloco ou aluno encontrado para "${escapeHtml(homeSearchInput.value.trim())}".</strong><br><small>Tente pesquisar por outro termo ou limpe o campo de busca.</small>`;
       courseGrid.appendChild(empty);
     }
   }
@@ -1894,7 +2147,8 @@
     e.preventDefault();
     const name = document.getElementById('newCourseName').value.trim().replace(/\s+/g, ' ');
     const shift = document.getElementById('newCourseShift').value;
-    const room = document.getElementById('newCourseRoom').value.trim();
+    const block = document.getElementById('newCourseBlock').value;
+    const room = document.getElementById('newCourseRoom').value;
     const instructor = document.getElementById('newCourseInstructor').value.trim();
     const rawStudentsText = document.getElementById('newCourseStudents').value;
 
@@ -1929,6 +2183,7 @@
     courses.push(name);
     courseMeta[name] = {
       shift,
+      block,
       room,
       instructor,
       description: ""
@@ -1948,9 +2203,16 @@
     const meta = courseMeta[courseName] || {};
     editCourseFeedback.textContent = '';
 
+    const editBlockSelect = document.getElementById('editCourseBlock');
+    const editRoomSelect = document.getElementById('editCourseRoom');
+
+    ensureSelectOption(editBlockSelect, meta.block);
+    ensureSelectOption(editRoomSelect, meta.room);
+
     document.getElementById('editCourseName').value = courseName;
     document.getElementById('editCourseShift').value = meta.shift || 'Manhã';
-    document.getElementById('editCourseRoom').value = meta.room || '';
+    editBlockSelect.value = meta.block || '';
+    editRoomSelect.value = meta.room || '';
     document.getElementById('editCourseInstructor').value = meta.instructor || '';
     document.getElementById('editCourseDesc').value = meta.description || '';
 
@@ -2009,7 +2271,8 @@
 
     const newName = document.getElementById('editCourseName').value.trim().replace(/\s+/g, ' ');
     const shift = document.getElementById('editCourseShift').value;
-    const room = document.getElementById('editCourseRoom').value.trim();
+    const block = document.getElementById('editCourseBlock').value;
+    const room = document.getElementById('editCourseRoom').value;
     const instructor = document.getElementById('editCourseInstructor').value.trim();
     const description = document.getElementById('editCourseDesc').value.trim();
 
@@ -2038,6 +2301,7 @@
 
     courseMeta[newName] = {
       shift,
+      block,
       room,
       instructor,
       description
@@ -2292,7 +2556,6 @@
         obsExitLessonSelect.value = (existing.exit && existing.exit.lesson) || '';
         obsExitTextInput.value = (existing.exit && existing.exit.text) || '';
       } else {
-        // Migração visual caso exista formato antigo
         obsEntryAuthorInput.value = existing.author || defaultAuthor;
         obsEntryLessonSelect.value = '';
         obsEntryTextInput.value = existing.text || '';
@@ -2510,7 +2773,7 @@
     }
 
     rosters[currentCourse].push(name);
-    saveRoster(); // Já ordena alfabeticamente e salva
+    saveRoster();
     closeModal(addModal);
     render();
     showToast(`Aluno "${name}" adicionado em ordem alfabética!`);
@@ -2794,7 +3057,8 @@
     const meta = courseMeta[currentCourse] || {};
     const metaSubtitle = [
       meta.shift ? `Turno: ${meta.shift}` : '',
-      meta.room ? `Local: ${meta.room}` : '',
+      meta.block ? `Bloco: ${meta.block}` : '',
+      meta.room ? `Sala: ${meta.room}` : '',
       meta.instructor ? `Docente: ${meta.instructor}` : ''
     ].filter(Boolean).join(' | ');
 
