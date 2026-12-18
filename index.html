@@ -6,135 +6,478 @@
 <meta name="theme-color" content="#f9e8ed">
 <title>Para Lívia ❤️</title>
 <style>
-  :root { --rose:#d98da3; --deep:#9d526b; --cream:#fffaf8; --ink:#654653; }
-  * { box-sizing:border-box; }
+  :root {
+    --rose: #d98da3;
+    --deep: #9d526b;
+    --cream: #fffaf8;
+    --ink: #654653;
+    --frame-gold: #c9a27e;
+  }
+  * { box-sizing: border-box; }
   body {
-    margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
     font-family: Georgia, 'Times New Roman', serif;
-    background: radial-gradient(circle at 15% 15%, #fff 0, transparent 28%),
-                linear-gradient(145deg,#fceef1,#f8dfe7 55%,#fff6f2);
+    background:
+      radial-gradient(circle at 15% 15%, #fff 0, transparent 28%),
+      linear-gradient(145deg, #fceef1, #f8dfe7 55%, #fff6f2);
   }
-  .petals { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
-  .petal { position:absolute; top:-10vh; color:#d98da3; opacity:.35; animation:fall linear infinite; }
-  @keyframes fall { to { transform:translateY(115vh) rotate(360deg); } }
-  .wrap { min-height:100vh; display:grid; place-items:center; padding:28px 16px; position:relative; z-index:1; }
-  .intro { text-align:center; max-width:520px; animation:fade .9s ease both; }
-  .eyebrow { letter-spacing:.22em; text-transform:uppercase; color:#ad7184; font:11px Arial,sans-serif; }
-  h1 { font-size:clamp(2rem,8vw,3.3rem); font-weight:normal; margin:12px 0; color:#9d526b; }
-  .intro p { font-size:1.08rem; line-height:1.7; }
-  .envelope-area { margin:34px auto 18px; width:min(290px,80vw); height:190px; position:relative; cursor:pointer; perspective:900px; }
+  .petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .petal {
+    position: absolute;
+    top: -10vh;
+    color: #d98da3;
+    opacity: .35;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(115vh) rotate(360deg); }
+  }
+
+  /* Layout com galerias laterais em telas largas */
+  .page-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(150px, 240px) minmax(0, 720px) minmax(150px, 240px);
+    gap: 22px;
+    align-items: start;
+    justify-content: center;
+    padding: 28px 16px 44px;
+  }
+
+  .side-gallery {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .photo-frame {
+    background: #fffdfb;
+    padding: 8px 8px 22px;
+    border-radius: 6px;
+    border: 2px solid #e6c8b6;
+    box-shadow:
+      0 0 0 2px #fff8f5 inset,
+      0 10px 24px rgba(157, 82, 107, 0.16);
+    position: relative;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .photo-frame:nth-child(odd) { transform: rotate(-2.2deg); }
+  .photo-frame:nth-child(even) { transform: rotate(2.2deg); }
+  .photo-frame:hover {
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 16px 32px rgba(157, 82, 107, 0.25);
+    z-index: 3;
+  }
+  .photo-frame::before {
+    content: "♡";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff8f5;
+    color: var(--deep);
+    font-size: 12px;
+    line-height: 1;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid #ebd2da;
+  }
+  .photo-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #f6e4ea;
+  }
+  .photo-caption {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 11px;
+    font-style: italic;
+    color: #9e6b7c;
+  }
+
+  .wrap {
+    min-height: calc(100vh - 72px);
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+
+  .intro {
+    text-align: center;
+    max-width: 520px;
+    animation: fade .9s ease both;
+  }
+  .eyebrow {
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #ad7184;
+    font: 11px Arial, sans-serif;
+  }
+  h1 {
+    font-size: clamp(2rem, 8vw, 3.3rem);
+    font-weight: normal;
+    margin: 12px 0;
+    color: #9d526b;
+  }
+  .intro p { font-size: 1.08rem; line-height: 1.7; }
+
+  .envelope-area {
+    margin: 34px auto 18px;
+    width: min(290px, 80vw);
+    height: 190px;
+    position: relative;
+    cursor: pointer;
+    perspective: 900px;
+  }
   .envelope {
-    position:absolute; inset:25px 0 0; background:#eab7c5; border-radius:8px;
-    box-shadow:0 18px 35px #9d526b30; overflow:visible;
+    position: absolute;
+    inset: 25px 0 0;
+    background: #eab7c5;
+    border-radius: 8px;
+    box-shadow: 0 18px 35px #9d526b30;
+    overflow: visible;
   }
-  .envelope:before { content:""; position:absolute; inset:0; background:#f4ccd6;
-    clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); border-radius:8px; }
-  .flap { position:absolute; top:0; left:0; width:100%; height:112px; background:#df9fb2;
-    clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .85s ease; z-index:4; }
-  .seal { position:absolute; z-index:5; left:50%; top:76px; transform:translateX(-50%);
-    width:42px; height:42px; display:grid; place-items:center; border-radius:50%;
-    background:#b85f7a; color:white; box-shadow:0 3px 9px #78364b40; font-size:20px; transition:.3s; }
-  .letter-peek { position:absolute; z-index:2; left:10%; width:80%; height:135px; bottom:14px;
-    background:#fffaf8; border-radius:5px; transition:transform .9s ease; }
-  .envelope.open .flap { transform:rotateX(180deg); z-index:1; }
-  .envelope.open .seal { opacity:0; }
-  .envelope.open .letter-peek { transform:translateY(-105px); }
+  .envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f4ccd6;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+  }
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 112px;
+    background: #df9fb2;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .85s ease;
+    z-index: 4;
+  }
+  .seal {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 76px;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #b85f7a;
+    color: white;
+    box-shadow: 0 3px 9px #78364b40;
+    font-size: 20px;
+    transition: .3s;
+  }
+  .letter-peek {
+    position: absolute;
+    z-index: 2;
+    left: 10%;
+    width: 80%;
+    height: 135px;
+    bottom: 14px;
+    background: #fffaf8;
+    border-radius: 5px;
+    transition: transform .9s ease;
+  }
+  .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.open .seal { opacity: 0; }
+  .envelope.open .letter-peek { transform: translateY(-105px); }
+
   button {
-    border:0; border-radius:30px; padding:14px 25px; background:#b96782; color:white;
-    font: bold 14px Arial,sans-serif; letter-spacing:.04em; cursor:pointer;
-    box-shadow:0 8px 20px #a9537033; transition:transform .2s, background .2s;
+    border: 0;
+    border-radius: 30px;
+    padding: 14px 25px;
+    background: #b96782;
+    color: white;
+    font: bold 14px Arial, sans-serif;
+    letter-spacing: .04em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #a9537033;
+    transition: transform .2s, background .2s;
   }
-  button:hover { transform:translateY(-2px); background:#9d526b; }
-  .hint { color:#a47785; font:12px Arial,sans-serif; }
+  button:hover { transform: translateY(-2px); background: #9d526b; }
+  .hint { color: #a47785; font: 12px Arial, sans-serif; }
+
   .letter {
-    display:none; width:min(700px,100%); margin:24px auto; padding:clamp(25px,6vw,58px);
-    background:linear-gradient(135deg,#fffdfb,#fff8f5); border:1px solid #efd9df;
-    border-radius:5px; box-shadow:0 22px 65px #8c4c6120; position:relative;
-    animation:rise .9s ease both;
+    display: none;
+    width: 100%;
+    margin: 12px auto 0;
+    padding: clamp(25px, 6vw, 58px);
+    background: linear-gradient(135deg, #fffdfb, #fff8f5);
+    border: 1px solid #efd9df;
+    border-radius: 5px;
+    box-shadow: 0 22px 65px #8c4c6120;
+    position: relative;
+    animation: rise .9s ease both;
   }
-  .letter:before { content:""; position:absolute; inset:10px; border:1px solid #f0dce1; pointer-events:none; }
-  .letter h2 { text-align:center; font-weight:normal; color:#a65773; font-size:clamp(1.65rem,5vw,2.3rem); line-height:1.2; margin:0 0 28px; }
-  .letter .body { font-size:clamp(1rem,2.8vw,1.13rem); line-height:1.95; white-space:normal; }
-  .letter p { margin:0 0 18px; }
-  .verse { text-align:center; color:#a65773; font-style:italic; padding:12px 0; }
-  .poem { text-align:center; color:#9d526b; font-style:italic; margin:25px 0; line-height:2; }
-  .signature { text-align:right; margin-top:32px; color:#a65773; font-style:italic; font-size:1.25rem; }
-  .final { text-align:center; margin:30px 0 4px; color:#a65773; font-size:1.2rem; }
-  .heart { display:inline-block; animation:pulse 1.2s infinite; }
-  @keyframes pulse { 50% { transform:scale(1.25); } }
-  @keyframes fade { from {opacity:0; transform:translateY(12px)} to {opacity:1;transform:none} }
-  @keyframes rise { from {opacity:0; transform:translateY(25px)} to {opacity:1;transform:none} }
-  .opened .intro { display:none; }
-  .opened .letter { display:block; }
-  .footer { text-align:center; font:11px Arial,sans-serif; color:#b18492; margin-top:22px; }
-  @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; } }
+  .letter:before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #f0dce1;
+    pointer-events: none;
+  }
+  .star-tag {
+    text-align: center;
+    font-style: italic;
+    color: #b55b7a;
+    font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+    letter-spacing: .02em;
+    margin: 0 0 10px;
+  }
+  .letter h2 {
+    text-align: center;
+    font-weight: normal;
+    color: #a65773;
+    font-size: clamp(1.65rem, 5vw, 2.3rem);
+    line-height: 1.2;
+    margin: 0 0 28px;
+  }
+  .letter .body { font-size: clamp(1rem, 2.8vw, 1.13rem); line-height: 1.95; white-space: normal; }
+  .letter p { margin: 0 0 18px; }
+  .verse { text-align: center; color: #a65773; font-style: italic; padding: 12px 0; }
+  .poem { text-align: center; color: #9d526b; font-style: italic; margin: 25px 0; line-height: 2; }
+  .signature { text-align: right; margin-top: 32px; color: #a65773; font-style: italic; font-size: 1.25rem; }
+  .final { text-align: center; margin: 30px 0 4px; color: #a65773; font-size: 1.2rem; }
+  .heart { display: inline-block; animation: pulse 1.2s infinite; }
+
+  /* Faixa mobile para as molduras em telas menores */
+  .mobile-gallery {
+    display: none;
+    margin-top: 26px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 28, 39, 0.78);
+    display: none;
+    place-items: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .lightbox.open { display: grid; }
+  .lightbox-card {
+    background: #fffdfb;
+    padding: 12px 12px 24px;
+    border-radius: 8px;
+    max-width: min(92vw, 520px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+  .lightbox-card img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 4px;
+    display: block;
+  }
+  .lightbox-caption {
+    margin-top: 10px;
+    color: var(--deep);
+    font-style: italic;
+  }
+
+  @keyframes pulse { 50% { transform: scale(1.25); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+  .opened .intro { display: none; }
+  .opened .letter { display: block; }
+  .footer { text-align: center; font: 11px Arial, sans-serif; color: #b18492; margin-top: 22px; }
+
+  @media (max-width: 1080px) {
+    .page-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side-gallery { display: none; }
+    .mobile-gallery { display: grid; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *:before, *:after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="petals" aria-hidden="true" id="petals"></div>
-<main class="wrap" id="app">
-  <section class="intro">
-    <div class="eyebrow">uma pequena surpresa para alguém especial</div>
-    <h1>Para você, Lívia <span class="heart">♡</span></h1>
-    <p>Tem coisas que a gente sente tão forte que não cabem em uma simples mensagem.<br>Por isso, preparei essa cartinha para você.</p>
-    <div class="envelope-area" id="envelopeArea" role="button" tabindex="0" aria-label="Abrir a carta">
-      <div class="envelope" id="envelope">
-        <div class="letter-peek"></div>
-        <div class="flap"></div>
-        <div class="seal">♥</div>
-      </div>
-    </div>
-    <button id="openBtn">ABRIR MINHA CARTINHA</button>
-    <p class="hint">feito com amor, especialmente para você</p>
-  </section>
 
-  <article class="letter" aria-label="Carta de amor para Lívia">
-    <h2>De uma simples mensagem no Instagram<br>para a vida toda</h2>
-    <div class="body">
-      <p>Meu amor, Lívia,</p>
-      <p>Quem diria que uma simples mensagem no Instagram se transformaria em uma história que eu quero viver pelo resto da minha vida?</p>
-      <p>O mais bonito é que, de alguma forma, eu já sabia que era você antes mesmo de te beijar naquele dia no cinema, antes mesmo de dormirmos juntos na sua casa e até antes de você experimentar meu famoso macarrão cremoso kkkkk.</p>
-      <p>Quando olho para tudo o que vivemos, percebo o quanto sou abençoado por ter você comigo. Você chegou de um jeito tão simples e, sem perceber, se tornou uma das partes mais importantes da minha vida. É incrível como até a expectativa de te ver já muda meu dia.</p>
-      <p>Eu até tentei colocar um pouquinho desse sentimento em versos:</p>
-      <div class="poem">
-        Meu amor,<br>
-        Quero sempre sentir seu sabor.<br>
-        Quando estou para te ver, vem o tremor,<br>
-        A ansiedade de te ter ao meu redor.<br><br>
-        Me sinto abençoado por te ter comigo,<br>
-        Mesmo que não possa relar em seu umbigo.<br>
-        Quero te fazer de meu abrigo.<br>
-        E, falando em abrigo... quero que você se case comigo. ❤️
+<div class="page-shell">
+  <aside class="side-gallery" id="leftGallery" aria-label="Fotos da lateral esquerda"></aside>
+
+  <main class="wrap" id="app">
+    <section class="intro">
+      <div class="eyebrow">uma pequena surpresa para alguém especial</div>
+      <h1>Para você, Lívia <span class="heart">♡</span></h1>
+      <p>Tem coisas que a gente sente tão forte que não cabem em uma simples mensagem.<br>Por isso, preparei essa cartinha para você.</p>
+      <div class="envelope-area" id="envelopeArea" role="button" tabindex="0" aria-label="Abrir a carta">
+        <div class="envelope" id="envelope">
+          <div class="letter-peek"></div>
+          <div class="flap"></div>
+          <div class="seal">♥</div>
+        </div>
       </div>
-      <p>Eu sonho com tudo o que ainda vamos construir: nossos filhos, nossa casa, nossas conquistas e até aquele nosso futuro garagem — seu Civicão e minha BMW azul! KKKKK.</p>
-      <p>Não sei exatamente como será cada detalhe do caminho, mas sei com quem quero percorrê-lo. Quero estar ao seu lado nos dias incríveis e também nos difíceis, comemorar suas vitórias, cuidar de você e continuar encontrando motivos para rir juntos.</p>
-      <p>Isso é uma promessa. E você sabe que eu não costumo falhar com elas.</p>
-      <p>Obrigado por ser você, por fazer parte da minha história e por me deixar fazer parte da sua. Se eu pudesse voltar ao começo, responderia àquela mensagem no Instagram mil vezes. Porque, no fim, cada passo me trouxe até você.</p>
-      <p class="verse">Eu escolheria você. Hoje, amanhã e em todas as vidas que eu pudesse viver.</p>
-    </div>
-    <div class="signature">Com todo o meu amor,<br>seu eterno apaixonado. ❤️</div>
-    <div class="final">Te amo daqui até o infinito. <span class="heart">♥</span></div>
-  </article>
-  <div class="footer">feito especialmente para a Lívia · com amor</div>
-</main>
+      <button id="openBtn">ABRIR MINHA CARTINHA</button>
+      <p class="hint">feito com amor, especialmente para você</p>
+    </section>
+
+    <article class="letter" aria-label="Carta de amor para Lívia">
+      <div class="star-tag">✦ minha estrelinha da bunda rosada ✦</div>
+      <h2>De uma simples mensagem no Instagram<br>para a vida toda</h2>
+      <div class="body">
+        <p>Meu amor, Lívia,</p>
+        <p>Quem diria que uma simples mensagem no Instagram se transformaria em uma história que eu quero viver pelo resto da minha vida?</p>
+        <p>O mais bonito é que, de alguma forma, eu já sabia que era você antes mesmo de te beijar naquele dia no cinema, antes mesmo de dormirmos juntos na sua casa e até antes de você experimentar meu famoso macarrão cremoso kkkkk.</p>
+        <p>Quando olho para tudo o que vivemos, percebo o quanto sou abençoado por ter você comigo. Você chegou de um jeito tão simples e, sem perceber, se tornou uma das partes mais importantes da minha vida. É incrível como até a expectativa de te ver já muda meu dia.</p>
+        <p>Eu até tentei colocar um pouquinho desse sentimento em versos:</p>
+        <div class="poem">
+          Meu amor,<br>
+          Quero sempre sentir seu sabor.<br>
+          Quando estou para te ver, vem o tremor,<br>
+          A ansiedade de te ter ao meu redor.<br><br>
+          Me sinto abençoado por te ter comigo,<br>
+          Mesmo que não possa relar em seu umbigo.<br>
+          Quero te fazer de meu abrigo.<br>
+          E, falando em abrigo... quero que você se case comigo. ❤️
+        </div>
+        <p>Eu sonho com tudo o que ainda vamos construir: nossos filhos, nossa casa, nossas conquistas e até aquele nosso futuro garagem — seu Civicão e minha BMW azul! KKKKK.</p>
+        <p>Não sei exatamente como será cada detalhe do caminho, mas sei com quem quero percorrê-lo. Quero estar ao seu lado nos dias incríveis e também nos difíceis, comemorar suas vitórias, cuidar de você e continuar encontrando motivos para rir juntos.</p>
+        <p>Isso é uma promessa. E você sabe que eu não costumo falhar com elas.</p>
+        <p>Obrigado por ser você, por fazer parte da minha história e por me deixar fazer parte da sua. Se eu pudesse voltar ao começo, responderia àquela mensagem no Instagram mil vezes. Porque, no fim, cada passo me trouxe até você.</p>
+        <p class="verse">Eu escolheria você. Hoje, amanhã e em todas as vidas que eu pudesse viver.</p>
+      </div>
+      <div class="signature">Com todo o meu amor,<br>seu eterno apaixonado. ❤️</div>
+      <div class="final">Te amo daqui até o infinito. <span class="heart">♥</span></div>
+
+      <section class="mobile-gallery" id="mobileGallery" aria-label="Galeria de fotos"></section>
+      <div class="footer">feito especialmente para a Lívia · com amor</div>
+    </article>
+  </main>
+
+  <aside class="side-gallery" id="rightGallery" aria-label="Fotos da lateral direita"></aside>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto">
+  <div class="lightbox-card">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
 <script>
   const petals = document.getElementById('petals');
-  for (let i=0;i<18;i++) {
-    const p=document.createElement('span'); p.className='petal'; p.textContent = i%3===0?'♥':'♡';
-    p.style.left=Math.random()*100+'%'; p.style.animationDuration=(12+Math.random()*16)+'s';
-    p.style.animationDelay=(-Math.random()*20)+'s'; p.style.fontSize=(12+Math.random()*17)+'px';
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = i % 3 === 0 ? '♥' : '♡';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (12 + Math.random() * 16) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.fontSize = (12 + Math.random() * 17) + 'px';
     petals.appendChild(p);
   }
-  const app=document.getElementById('app'), env=document.getElementById('envelope');
+
+  // Coloque suas fotos dentro da pasta ./fotos/ no repositório do GitHub
+  const fotos = [
+    { src: 'fotos/foto-01.jpg', caption: 'nós dois' },
+    { src: 'fotos/foto-02.jpg', caption: 'sol e grama' },
+    { src: 'fotos/foto-03.jpg', caption: 'mão dada' },
+    { src: 'fotos/foto-04.jpg', caption: 'nosso rolê' },
+    { src: 'fotos/foto-05.jpg', caption: 'sorriso favorito' },
+    { src: 'fotos/foto-06.jpg', caption: 'kfc & amor' },
+    { src: 'fotos/foto-07.jpg', caption: 'macaron vermelho' },
+    { src: 'fotos/foto-08.jpg', caption: 'rosas' },
+    { src: 'fotos/foto-09.jpg', caption: 'no parque' },
+    { src: 'fotos/foto-10.jpg', caption: 'beijo' },
+    { src: 'fotos/foto-11.jpg', caption: 'sorvetinho' },
+    { src: 'fotos/foto-12.jpg', caption: 'no espelho' }
+  ];
+
+  const leftGallery = document.getElementById('leftGallery');
+  const rightGallery = document.getElementById('rightGallery');
+  const mobileGallery = document.getElementById('mobileGallery');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  function createFrame(item, idx) {
+    const frame = document.createElement('figure');
+    frame.className = 'photo-frame';
+    frame.title = 'Clique para ampliar';
+
+    const img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.caption || `Foto ${idx + 1} com Lívia`;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => {
+      frame.style.display = 'none';
+    });
+
+    const cap = document.createElement('figcaption');
+    cap.className = 'photo-caption';
+    cap.textContent = item.caption || `memória ${idx + 1}`;
+
+    frame.append(img, cap);
+    frame.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = cap.textContent;
+      lightbox.classList.add('open');
+    });
+    return frame;
+  }
+
+  fotos.forEach((item, idx) => {
+    const targetSide = idx % 2 === 0 ? leftGallery : rightGallery;
+    targetSide.appendChild(createFrame(item, idx));
+    mobileGallery.appendChild(createFrame(item, idx));
+  });
+
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+
+  const app = document.getElementById('app');
+  const env = document.getElementById('envelope');
   function openLetter() {
     if (app.classList.contains('opened')) return;
     env.classList.add('open');
-    setTimeout(()=>app.classList.add('opened'),650);
-    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(() => app.classList.add('opened'), 650);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  document.getElementById('openBtn').addEventListener('click',openLetter);
-  document.getElementById('envelopeArea').addEventListener('click',openLetter);
-  document.getElementById('envelopeArea').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+  document.getElementById('openBtn').addEventListener('click', openLetter);
+  document.getElementById('envelopeArea').addEventListener('click', openLetter);
+  document.getElementById('envelopeArea').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLetter();
+    }
+  });
 </script>
 </body>
 </html>
