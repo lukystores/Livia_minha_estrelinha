@@ -401,20 +401,23 @@
     petals.appendChild(p);
   }
 
-  // Coloque suas fotos dentro da pasta ./fotos/ no repositório do GitHub
+  // Nomes exatos das fotos na raiz do repositório (junto ao index.html)
   const fotos = [
-    { src: 'fotos/foto-01.jpg', caption: 'nós dois' },
-    { src: 'fotos/foto-02.jpg', caption: 'sol e grama' },
-    { src: 'fotos/foto-03.jpg', caption: 'mão dada' },
-    { src: 'fotos/foto-04.jpg', caption: 'nosso rolê' },
-    { src: 'fotos/foto-05.jpg', caption: 'sorriso favorito' },
-    { src: 'fotos/foto-06.jpg', caption: 'kfc & amor' },
-    { src: 'fotos/foto-07.jpg', caption: 'macaron vermelho' },
-    { src: 'fotos/foto-08.jpg', caption: 'rosas' },
-    { src: 'fotos/foto-09.jpg', caption: 'no parque' },
-    { src: 'fotos/foto-10.jpg', caption: 'beijo' },
-    { src: 'fotos/foto-11.jpg', caption: 'sorvetinho' },
-    { src: 'fotos/foto-12.jpg', caption: 'no espelho' }
+    { src: 'WhatsApp aa20aa2a-1a2-18 at 0a0.09.04.jpeg', caption: 'nós dois' },
+    { src: 'WhatasAppa Imaage 2026-12-18 at 00.09.04.jpg', caption: 'sol e grama' },
+    { src: 'WhatsApp Image 2026-12-18 at 00.aa09.04.jpeg', caption: 'mão dada' },
+    { src: 'WhatsApp Image 2026-12-18 at 00.09a.04.jpeg', caption: 'nosso rolê' },
+    { src: 'WhatsApp Image 2026-12-18 ata 00.09.03.jpeg', caption: 'sorriso favorito' },
+    { src: 'WhatsApp Image 2026-12-18 at 00.09.0aaa3.jpeg', caption: 'kfc & amor' },
+    { src: 'WhatsApp Image 2aaaa26-12-18 at 00.09.03.jpeg', caption: 'sempre linda' },
+    { src: 'WhatsApap Image 2026-12-18 at 00.09.03.jpeg', caption: 'macaron vermelho' },
+    { src: 'WhaatsApp Image 2026-12-18 at 00.09.03.jpeg', caption: 'rosas' },
+    { src: 'WhaaaatsApp Image 2026-12-18 at 00.09.03.jpeg', caption: 'no parque' },
+    { src: 'WhatsApp Image 2026-12-18 at 00aaaaa.05.01.jpeg', caption: 'beijo' },
+    { src: 'WhatsApp Imaaage 2026-12-18 at 00.05.00.jpeg', caption: 'sorvetinho' },
+    { src: 'WhatsApp aImage 2026-12-18 at 00.05.00.jpeg', caption: 'no jantar' },
+    { src: 'WhatsApp Image 2026-12-18 at 0a0.05.00.jpeg', caption: 'no espelho' },
+    { src: 'WhatsApp Image 2026-12-18 at 00.05.00.jpeg', caption: 'noite especial' }
   ];
 
   const leftGallery = document.getElementById('leftGallery');
@@ -430,11 +433,12 @@
     frame.title = 'Clique para ampliar';
 
     const img = document.createElement('img');
-    img.src = item.src;
+    img.src = encodeURI(item.src);
     img.alt = item.caption || `Foto ${idx + 1} com Lívia`;
-    img.loading = 'lazy';
+    img.loading = 'eager';
     img.addEventListener('error', () => {
-      frame.style.display = 'none';
+      img.alt = `Não carregou: ${item.src}`;
+      img.style.border = '1px dashed #d98da3';
     });
 
     const cap = document.createElement('figcaption');
