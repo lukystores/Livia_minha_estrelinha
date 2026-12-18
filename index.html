@@ -42,25 +42,35 @@
     to { transform: translateY(115vh) rotate(360deg); }
   }
 
-  /* Layout com galerias laterais em telas largas */
+  /* Antes de abrir: centraliza só o envelope/intro sem mostrar as fotos */
   .page-shell {
     position: relative;
     z-index: 1;
     min-height: 100vh;
     display: grid;
-    grid-template-columns: minmax(150px, 240px) minmax(0, 720px) minmax(150px, 240px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
-    align-items: start;
+    align-items: center;
     justify-content: center;
     padding: 28px 16px 44px;
   }
 
   .side-gallery {
+    display: none;
     position: sticky;
     top: 24px;
-    display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+
+  /* Depois de abrir a cartinha: mostra as galerias laterais */
+  body.letter-opened .page-shell {
+    grid-template-columns: minmax(150px, 240px) minmax(0, 720px) minmax(150px, 240px);
+    align-items: start;
+  }
+  body.letter-opened .side-gallery {
+    display: flex;
+    animation: fade .9s ease both;
   }
 
   .photo-frame {
@@ -312,11 +322,11 @@
   .footer { text-align: center; font: 11px Arial, sans-serif; color: #b18492; margin-top: 22px; }
 
   @media (max-width: 1080px) {
-    .page-shell {
+    body.letter-opened .page-shell {
       grid-template-columns: minmax(0, 1fr);
     }
-    .side-gallery { display: none; }
-    .mobile-gallery { display: grid; }
+    body.letter-opened .side-gallery { display: none; }
+    body.letter-opened .mobile-gallery { display: grid; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *:before, *:after { animation: none !important; transition: none !important; }
@@ -404,7 +414,7 @@
   // Nomes exatos das fotos na raiz do repositório (junto ao index.html)
   const fotos = [
     { src: 'WhatsApp aa20aa2a-1a2-18 at 0a0.09.04.jpeg', caption: 'nós dois' },
-    { src: 'WhatasAppa Imaage 2026-12-18 at 00.09.04.jpg', caption: 'sol e grama' },
+    { src: 'WhatasAppa Imaage 2026-12-18 at 00.09.04.jpeg', altSrc: 'WhatasAppa Imaage 2026-12-18 at 00.09.04.jpg', caption: 'sol e grama' },
     { src: 'WhatsApp Image 2026-12-18 at 00.aa09.04.jpeg', caption: 'mão dada' },
     { src: 'WhatsApp Image 2026-12-18 at 00.09a.04.jpeg', caption: 'nosso rolê' },
     { src: 'WhatsApp Image 2026-12-18 ata 00.09.03.jpeg', caption: 'sorriso favorito' },
@@ -436,7 +446,13 @@
     img.src = encodeURI(item.src);
     img.alt = item.caption || `Foto ${idx + 1} com Lívia`;
     img.loading = 'eager';
+    let triedAlt = false;
     img.addEventListener('error', () => {
+      if (item.altSrc && !triedAlt) {
+        triedAlt = true;
+        img.src = encodeURI(item.altSrc);
+        return;
+      }
       img.alt = `Não carregou: ${item.src}`;
       img.style.border = '1px dashed #d98da3';
     });
@@ -471,7 +487,10 @@
   function openLetter() {
     if (app.classList.contains('opened')) return;
     env.classList.add('open');
-    setTimeout(() => app.classList.add('opened'), 650);
+    setTimeout(() => {
+      app.classList.add('opened');
+      document.body.classList.add('letter-opened');
+    }, 650);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.getElementById('openBtn').addEventListener('click', openLetter);
